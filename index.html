@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>MEGHA INSAT-3DR Live Nowcast</title>
+  <style>
+    body { background: #111; color: #eee; font-family: sans-serif; text-align: center; margin: 20px; }
+    img { max-width: 90vw; max-height: 80vh; border: 1px solid #444; }
+  </style>
+</head>
+<body>
+  <h2>INSAT-3DR India Nowcast</h2>
+  <p id="status">Loading...</p>
+  <img id="satImg" src="latest_india.png" alt="Waiting for latest image..." />
+  <script>
+    function refreshImage() {
+      document.getElementById("satImg").src = "latest_india.png?t=" + Date.now();
+      document.getElementById("status").innerText = "Last checked: " + new Date().toLocaleTimeString();
+    }
+    setInterval(refreshImage, 30000);
+    refreshImage();
+  </script>
+</body>
+</html>
